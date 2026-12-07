@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: vflow
+    ports:
+      - "5433:5432"
+    volumes:
+      - voiceflow_pg:/var/lib/postgresql/data
+volumes:
+  voiceflow_pg:

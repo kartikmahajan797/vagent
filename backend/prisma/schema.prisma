@@ -1,0 +1,177 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  MEMBER
+  VIEWER
+}
+
+enum AgentStatus {
+  ACTIVE
+  PAUSED
+}
+
+enum CallStatus {
+  QUEUED
+  RINGING
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+  NO_ANSWER
+  BUSY
+  CANCELLED
+}
+
+enum CustomerStatus {
+  OVERDUE
+  DUE_SOON
+  PAID
+}
+
+model User {
+  id           String       @id @default(cuid())
+  name         String
+  email        String       @unique
+  passwordHash String
+  memberships  Membership[]
+  sessions     Session[]
+  createdAt    DateTime     @default(now())
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Workspace {
+  id                  String               @id @default(cuid())
+  name                String
+  timezone            String               @default("Asia/Kolkata")
+  supportEmail        String?
+  supportPhone        String?
+  members             Membership[]
+  customers           Customer[]
+  agents              VoiceAgent[]
+  calls               Call[]
+  providerConnections ProviderConnection[]
+  auditLogs           AuditLog[]
+  createdAt           DateTime             @default(now())
+}
+
+model Membership {
+  id          String    @id @default(cuid())
+  userId      String
+  workspaceId String
+  role        Role      @default(MEMBER)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, workspaceId])
+}
+
+model Customer {
+  id                String         @id @default(cuid())
+  workspaceId       String
+  name              String
+  phone             String
+  outstandingAmount Int            @default(0)
+  dueDate           DateTime?
+  status            CustomerStatus @default(DUE_SOON)
+  workspace         Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  calls             Call[]
+  commitments       Commitment[]
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  @@unique([workspaceId, phone])
+  @@index([workspaceId, name])
+}
+
+model VoiceAgent {
+  id             String      @id @default(cuid())
+  workspaceId    String
+  name           String
+  description    String
+  language       String
+  voice          String
+  status         AgentStatus @default(ACTIVE)
+  welcomeMessage String
+  systemPrompt   String
+  workspace      Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  calls          Call[]
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
+
+model Call {
+  id              String      @id @default(cuid())
+  workspaceId     String
+  customerId      String?
+  agentId         String?
+  providerCallId  String?
+  phone           String
+  status          CallStatus  @default(QUEUED)
+  durationSeconds Int         @default(0)
+  summary         String?
+  error           String?
+  transcript      Json?
+  startedAt       DateTime?
+  endedAt         DateTime?
+  createdAt       DateTime    @default(now())
+  workspace       Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  customer        Customer?   @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  agent           VoiceAgent? @relation(fields: [agentId], references: [id], onDelete: SetNull)
+
+  @@unique([workspaceId, providerCallId])
+  @@index([workspaceId, createdAt])
+}
+
+model Commitment {
+  id          String    @id @default(cuid())
+  customerId  String
+  amount      Int?
+  promiseDate DateTime?
+  note        String
+  status      String    @default("PENDING")
+  callId      String?
+  createdAt   DateTime  @default(now())
+  customer    Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+}
+
+model ProviderConnection {
+  id              String    @id @default(cuid())
+  workspaceId     String
+  provider        String
+  encryptedApiKey String?
+  connected       Boolean   @default(false)
+  lastTestedAt    DateTime?
+  workspace       Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, provider])
+}
+
+model AuditLog {
+  id          String    @id @default(cuid())
+  workspaceId String
+  actorId     String?
+  action      String
+  resource    String
+  resourceId  String?
+  metadata    Json?
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, createdAt])
+}
