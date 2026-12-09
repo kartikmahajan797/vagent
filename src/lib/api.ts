@@ -7,7 +7,6 @@ export const API_URL = (
 export class ApiError extends Error {
   constructor(message: string, public status: number) { super(message); }
 }
-
 export async function api<T = unknown>(path: string, options: RequestInit & { json?: unknown } = {}): Promise<T> {
   const { json, headers, ...rest } = options;
   let res: Response;

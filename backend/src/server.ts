@@ -22,7 +22,7 @@ app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: false })); // Twilio webhooks
 app.use(cookieParser());
 
-app.get('/health', (_req, res) => res.json({ ok: true, service: 'VoiceFlow API', publicUrl: publicUrl() }));
+app.get('/health', (_req, res) => res.json({ ok: true, service: 'Awazz API', publicUrl: publicUrl() }));
 app.use('/api/auth', authRouter);
 app.use('/api/v1/workspaces', resourceRouter);
 app.use('/api/v1/integrations', integrationRouter);
@@ -37,7 +37,7 @@ app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
 
 const port = Number(process.env.PORT || 4000);
 app.listen(port, () => {
-  console.log(`VoiceFlow backend listening on http://localhost:${port}`);
+  console.log(`Awazz backend listening on http://localhost:${port}`);
   if (!publicUrl()) console.warn('PUBLIC_URL is not set — phone calls are disabled until you set it (e.g. an ngrok https URL).');
   resumeQueuedCalls();
 });

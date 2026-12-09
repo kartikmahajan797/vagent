@@ -1,4 +1,4 @@
-o# VoiceFlow Backend
+# Awazz Backend
 
 Express 5 + PostgreSQL + Prisma. Places outbound calls through Twilio; Sarvam AI generates the agent's replies.
 

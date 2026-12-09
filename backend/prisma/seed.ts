@@ -37,7 +37,7 @@ async function main() {
     await prisma.customer.upsert({ where: { workspaceId_phone: { workspaceId: workspace.id, phone: c.phone } }, update: {}, create: { ...c, workspaceId: workspace.id } });
   }
 
-  console.log('Seeded VoiceFlow backend');
+  console.log('Seeded Awazz backend');
   console.log('Login: kartik@brightdesk.in / VoiceFlow123!');
   console.log('Demo customers have fake numbers — import your own list before calling.');
 }

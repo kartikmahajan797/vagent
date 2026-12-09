@@ -56,7 +56,7 @@ export default function Home() {
     <>
       <div className="app-shell">
         <aside className={cx('sidebar', mobile && 'sidebar-open')}>
-          <div className="brand"><div className="brandmark"><Mic2 size={18} /></div><span>VoiceFlow <b>AI</b></span><button className="mobile-close" onClick={() => setMobile(false)} aria-label="Close menu"><X size={18} /></button></div>
+          <div className="brand"><div className="brandmark"><Mic2 size={18} /></div><span>Awazz</span><button className="mobile-close" onClick={() => setMobile(false)} aria-label="Close menu"><X size={18} /></button></div>
           <nav>{NAV.map(([label, Icon]) => <button key={label} className={cx('navitem', page === label && 'active')} onClick={() => go(label)}><Icon size={18} /><span>{label}</span>{page === label && <div className="active-dot" />}</button>)}</nav>
           <div className="sidebar-bottom"><div className="workspace"><div className="avatar">{workspace?.name[0]?.toUpperCase()}</div><div><strong>{workspace?.name}</strong><small>{workspace ? roleLabel[workspace.role] : ''}</small></div></div></div>
         </aside>

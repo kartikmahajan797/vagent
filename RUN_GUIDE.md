@@ -1,4 +1,4 @@
-# VoiceFlow AI – Project kaise chalayein
+# Awazz – Project kaise chalayein
 
 Ye guide batati hai ki project ko roz kaise start karna hai, pehli baar setup kaise karna hai, aur problem aaye to kya karna hai.
 
@@ -29,7 +29,7 @@ docker compose up -d
 cd ~/Desktop/VAGENT/backend
 npm run dev
 ```
-Ye dikhna chahiye: `VoiceFlow backend listening on http://localhost:4000`
+Ye dikhna chahiye: `Awazz backend listening on http://localhost:4000`
 
 ### Tab 3 – Frontend
 ```bash

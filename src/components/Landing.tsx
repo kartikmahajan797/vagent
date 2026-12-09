@@ -224,7 +224,7 @@ const FAQS = [
   },
   {
     q: 'What does it cost?',
-    a: 'You bring your own Sarvam AI and Twilio accounts and pay those providers directly for what you use. VoiceFlow AI is the workspace that ties them together: agents, customer lists, calling and transcripts.',
+    a: 'You bring your own Sarvam AI and Twilio accounts and pay those providers directly for what you use. Awazz is the workspace that ties them together: agents, customer lists, calling and transcripts.',
   },
   {
     q: 'Can I test an agent before it calls customers?',
@@ -254,9 +254,9 @@ export function Landing() {
     <div className="lp-root">
       <header className={`lp-nav${scrolled ? ' lp-nav-scrolled' : ''}`}>
         <nav className="lp-nav-inner" aria-label="Main navigation">
-          <Link href="/" className="lp-brand" aria-label="VoiceFlow AI home">
+          <Link href="/" className="lp-brand" aria-label="Awazz home">
             <span className="lp-brandmark" aria-hidden="true"><Mic2 size={18} /></span>
-            <span>VoiceFlow <b>AI</b></span>
+            <span>Awazz</span>
           </Link>
           <div className="lp-nav-links">
             <a href="#use-cases">Use cases</a>
@@ -278,7 +278,7 @@ export function Landing() {
             <p className="lp-eyebrow"><span aria-hidden="true" /> AI calling agents for Indian businesses</p>
             <h1>Your AI calling team that speaks <span className="lp-stroke">Hinglish.</span></h1>
             <p className="lp-lede">
-              VoiceFlow AI calls your customers in Hindi, Hinglish or English — chasing payments, qualifying leads and confirming appointments — then hands you the transcript and what they promised.
+              Awazz calls your customers in Hindi, Hinglish or English — chasing payments, qualifying leads and confirming appointments — then hands you the transcript and what they promised.
             </p>
             <div className="lp-hero-cta">
               <Link href="/login?mode=signup" className="lp-btn lp-btn-primary">Create your first agent <ArrowRight size={18} aria-hidden="true" /></Link>
@@ -487,9 +487,9 @@ export function Landing() {
       <footer className="lp-footer">
         <div className="lp-footer-inner">
           <div className="lp-footer-brand">
-            <Link href="/" className="lp-brand" aria-label="VoiceFlow AI home">
+            <Link href="/" className="lp-brand" aria-label="Awazz home">
               <span className="lp-brandmark" aria-hidden="true"><Mic2 size={18} /></span>
-              <span>VoiceFlow <b>AI</b></span>
+              <span>Awazz</span>
             </Link>
             <p>Made in India <Heart size={13} className="lp-heart" aria-label="with love" /></p>
           </div>
@@ -500,7 +500,7 @@ export function Landing() {
             <a href="#faq">FAQ</a>
             <Link href="/login">Log in</Link>
           </nav>
-          <p className="lp-copy">© 2026 VoiceFlow AI</p>
+          <p className="lp-copy">© 2026 Awazz</p>
         </div>
       </footer>
     </div>

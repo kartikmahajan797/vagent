@@ -1,4 +1,4 @@
-# VoiceFlow AI
+# Awazz
 
 - Frontend: Next.js 16 App Router + React 19 + TypeScript in `src/` (components in `src/components`, API client in `src/lib/api.ts`)
 - Backend: Express 5 + Prisma + PostgreSQL in `backend/`

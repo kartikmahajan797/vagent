@@ -1,4 +1,4 @@
-# VoiceFlow AI
+# Awazz
 
 AI voice agents that phone your customers (payment reminders, lead qualification, appointment reminders) in Hindi, Hinglish or English.
 
