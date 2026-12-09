@@ -1,4 +1,8 @@
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/+$/, '');
+export const API_URL = (
+  process.env.NODE_ENV === 'development'
+    ? process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'
+    : ''
+).replace(/\/+$/, '');
 
 export class ApiError extends Error {
   constructor(message: string, public status: number) { super(message); }
@@ -15,7 +19,7 @@ export async function api<T = unknown>(path: string, options: RequestInit & { js
       body: json !== undefined ? JSON.stringify(json) : rest.body,
     });
   } catch {
-    throw new ApiError(`Cannot reach the backend at ${API_URL}. Is it running?`, 0);
+    throw new ApiError(`Cannot reach the backend${API_URL ? ` at ${API_URL}` : ''}. Is it running?`, 0);
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new ApiError((data as { error?: string }).error || `Request failed (${res.status})`, res.status);
